@@ -1,6 +1,6 @@
 {
   "market_date": "2026-12-16",
-  "updated_hkt": "2026-12-17 05:22 HKT",
+  "updated_hkt": "2026-12-17 06:18 HKT",
   "default_benchmark": "QQQ",
   "periods": [
     "4d",
@@ -141,18 +141,18 @@
       "name": "羅素 2000 小型股",
       "category": "大盤指數",
       "tier": "part1",
-      "price": 258.46,
+      "price": 258.54,
       "returns": {
-        "4d": -1.75,
-        "9d": -6.22,
-        "18d": -1.78,
-        "45d": -6.21,
-        "90d": -13.27,
-        "180d": 5.16
+        "4d": -1.72,
+        "9d": -6.19,
+        "18d": -1.75,
+        "45d": -6.18,
+        "90d": -13.24,
+        "180d": 5.2
       },
-      "ema10_dist": -2.07,
-      "ema20_dist": -3.26,
-      "sma50_dist": -5.15,
+      "ema10_dist": -2.04,
+      "ema20_dist": -3.23,
+      "sma50_dist": -5.12,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
@@ -174,27 +174,6 @@
       "ema10_dist": -9.76,
       "ema20_dist": -18.59,
       "sma50_dist": -36.15,
-      "above_ema10": false,
-      "above_ema20": false,
-      "trend": "bear"
-    },
-    {
-      "symbol": "GLD",
-      "name": "黃金現貨",
-      "category": "跨資產",
-      "tier": "part1",
-      "price": 335.07,
-      "returns": {
-        "4d": -0.91,
-        "9d": -2.26,
-        "18d": -0.03,
-        "45d": -12.21,
-        "90d": -16.76,
-        "180d": -22.13
-      },
-      "ema10_dist": -1.3,
-      "ema20_dist": -2.12,
-      "sma50_dist": -6.22,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
@@ -248,18 +227,18 @@
       "name": "科技大板塊",
       "category": "科技與AI",
       "tier": "major",
-      "price": 156.53,
+      "price": 156.54,
       "returns": {
-        "4d": 1.51,
-        "9d": -6.32,
-        "18d": -2.59,
+        "4d": 1.52,
+        "9d": -6.31,
+        "18d": -2.58,
         "45d": -20.25,
         "90d": -15.89,
-        "180d": 18.06
+        "180d": 18.07
       },
-      "ema10_dist": -0.28,
+      "ema10_dist": -0.27,
       "ema20_dist": -2.28,
-      "sma50_dist": -9.34,
+      "sma50_dist": -9.33,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
@@ -332,18 +311,18 @@
       "name": "金融大板塊",
       "category": "金融",
       "tier": "major",
-      "price": 53.15,
+      "price": 53.17,
       "returns": {
-        "4d": -2.78,
-        "9d": -6.1,
-        "18d": -4.37,
-        "45d": -3.05,
-        "90d": -7.74,
-        "180d": 8.42
+        "4d": -2.74,
+        "9d": -6.06,
+        "18d": -4.34,
+        "45d": -3.01,
+        "90d": -7.7,
+        "180d": 8.46
       },
-      "ema10_dist": -2.71,
-      "ema20_dist": -4.12,
-      "sma50_dist": -5.35,
+      "ema10_dist": -2.68,
+      "ema20_dist": -4.09,
+      "sma50_dist": -5.32,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
@@ -857,18 +836,18 @@
       "name": "油氣開採(等權)",
       "category": "能源與電力",
       "tier": "sub",
-      "price": 152.82,
+      "price": 152.77,
       "returns": {
-        "4d": -8.4,
-        "9d": -11.2,
-        "18d": -10.07,
-        "45d": -23.52,
-        "90d": -12.79,
-        "180d": -15.21
+        "4d": -8.43,
+        "9d": -11.23,
+        "18d": -10.1,
+        "45d": -23.55,
+        "90d": -12.82,
+        "180d": -15.23
       },
-      "ema10_dist": -5.34,
-      "ema20_dist": -8.49,
-      "sma50_dist": -15.79,
+      "ema10_dist": -5.37,
+      "ema20_dist": -8.52,
+      "sma50_dist": -15.82,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
