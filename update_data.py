@@ -5,13 +5,13 @@ import pandas as pd
 import yfinance as yf
 
 BENCHMARKS = [
-    {"symbol": "^NDX", "name": "納斯達克 100 指數", "short": "NDX"},
+    {"symbol": "QQQ", "name": "納斯達克 100 ETF", "short": "QQQ"},
     {"symbol": "^IXIC", "name": "納斯達克綜合指數", "short": "IXIC"},
     {"symbol": "SPY", "name": "標普 500 ETF", "short": "SPY"},
 ]
 
 PART1_ETFS = [
-    {"symbol": "QQQ", "name": "納斯達克 100", "category": "大盤指數", "tier": "part1"},
+    {"symbol": "QQQ", "name": "納斯達克 100", "category": "基準錨點", "tier": "bench"},
     {"symbol": "SPY", "name": "標普 500", "category": "大盤指數", "tier": "part1"},
     {"symbol": "DIA", "name": "道瓊斯工業", "category": "大盤指數", "tier": "part1"},
     {"symbol": "IWM", "name": "羅素 2000 小型股", "category": "大盤指數", "tier": "part1"},
@@ -21,6 +21,8 @@ PART1_ETFS = [
 ]
 
 PART2_ETFS = [
+    # --- 基準參照線 ---
+    {"symbol": "QQQ", "name": "納斯達克 100 (基準參照)", "category": "基準錨點", "tier": "bench"},
     # --- 11 大類板塊 (major) ---
     {"symbol": "XLK", "name": "科技大板塊", "category": "科技與AI", "tier": "major"},
     {"symbol": "XLC", "name": "通訊服務大板塊", "category": "消費與防禦", "tier": "major"},
@@ -66,11 +68,12 @@ PART2_ETFS = [
 ]
 
 PERIODS = {
-    "1d": 1,
-    "3d": 3,
-    "1w": 5,
-    "1m": 21,
-    "3m": 63,
+    "4d": 4,
+    "9d": 9,
+    "18d": 18,
+    "45d": 45,
+    "90d": 90,
+    "180d": 180,
 }
 
 
@@ -102,7 +105,6 @@ def calc_metrics(series: pd.Series):
     dist_ema20 = safe_round((price / ema20 - 1.0) * 100.0, 2) if ema20 else None
     dist_sma50 = safe_round((price / sma50 - 1.0) * 100.0, 2) if sma50 else None
 
-    # 均線趨勢分類
     if ema10 is not None and ema20 is not None:
         if price >= ema10 and ema10 >= ema20:
             trend = "bull"
@@ -136,10 +138,10 @@ def main():
         )
     )
 
-    print(f"Fetching {len(all_symbols)} symbols from Yahoo Finance...")
+    print(f"Fetching {len(all_symbols)} symbols (2y daily) from Yahoo Finance...")
     raw = yf.download(
         tickers=all_symbols,
-        period="9mo",
+        period="2y",
         interval="1d",
         auto_adjust=True,
         progress=False,
@@ -155,11 +157,11 @@ def main():
         close_df = raw[["Close"]].copy()
 
     close_df = close_df.dropna(how="all")
-    if "^NDX" not in close_df.columns or close_df["^NDX"].dropna().empty:
-        raise RuntimeError("Benchmark ^NDX data missing.")
+    if "QQQ" not in close_df.columns or close_df["QQQ"].dropna().empty:
+        raise RuntimeError("Benchmark QQQ data missing.")
 
-    # 以 ^NDX 有效交易日作為主時間軸，確保所有 ETF 嚴格對齊
-    master_index = close_df["^NDX"].dropna().index
+    # 以 QQQ 有效交易日作為主時間軸，確保所有 ETF 嚴格對齊
+    master_index = close_df["QQQ"].dropna().index
     aligned_df = close_df.reindex(master_index).ffill(limit=2)
     market_date = master_index[-1].strftime("%Y-%m-%d")
 
@@ -194,7 +196,8 @@ def main():
     output = {
         "market_date": market_date,
         "updated_hkt": hkt_now,
-        "default_benchmark": "^NDX",
+        "default_benchmark": "QQQ",
+        "periods": list(PERIODS.keys()),
         "benchmarks": benchmarks_out,
         "part1": build_section(PART1_ETFS),
         "part2": build_section(PART2_ETFS),
