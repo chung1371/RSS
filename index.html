@@ -18,8 +18,8 @@
       --text-muted: #6c7484;
       --accent: #4c8dff;
       --accent-soft: rgba(76, 141, 255, 0.16);
-      --green: #22c55e;
-      --red: #ef4444;
+      --green: #4ade80;
+      --red: #f87171;
       --amber: #f59e0b;
       --star: #fbbf24;
     }
@@ -40,7 +40,7 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
@@ -164,14 +164,14 @@
     .bench-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .bench-pill {
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
       border-radius: 7px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       font-size: 12px;
       display: flex;
       align-items: center;
@@ -289,7 +289,7 @@
       padding: 6px 10px;
       border-radius: 7px;
       font-size: 12px;
-      width: 190px;
+      width: 200px;
       outline: none;
     }
 
@@ -359,7 +359,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      min-width: 820px;
+      min-width: 920px;
     }
 
     thead th {
@@ -374,39 +374,20 @@
       user-select: none;
     }
 
-    thead th.left {
-      text-align: left;
-    }
+    thead th.left { text-align: left; }
+    thead th.center { text-align: center; }
 
-    thead th.center {
-      text-align: center;
-    }
-
-    thead th.sortable {
-      cursor: pointer;
-    }
-
-    thead th.sortable:hover {
-      color: #fff;
-      background: #20242d;
-    }
-
-    thead th.sorted {
-      color: #8ab4ff;
-    }
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { color: #fff; background: #20242d; }
+    thead th.sorted { color: #8ab4ff; }
 
     tbody tr {
       border-bottom: 1px solid var(--border-soft);
       transition: background 0.12s;
     }
 
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
 
     td {
       padding: 8px 10px;
@@ -416,12 +397,27 @@
       white-space: nowrap;
     }
 
-    td.left {
-      text-align: left;
+    td.left { text-align: left; }
+    td.center { text-align: center; }
+
+    /* Highlighted QQQ Row across entire row (browser & html2canvas safe) */
+    tbody tr.qqq-row td {
+      background-color: #212c3e;
+      border-top: 1px solid #4c8dff;
+      border-bottom: 1px solid #4c8dff;
     }
 
-    td.center {
-      text-align: center;
+    tbody tr.qqq-row:hover td {
+      background-color: #27354b;
+    }
+
+    tbody tr.qqq-row td:first-child {
+      border-left: 4px solid #60a5fa;
+      padding-left: 8px;
+    }
+
+    tbody tr.qqq-row .sym-link {
+      color: #93c5fd;
     }
 
     .rank-cell {
@@ -442,13 +438,9 @@
       padding: 0 2px;
     }
 
-    .star-btn.starred {
-      color: var(--star);
-    }
+    .star-btn.starred { color: var(--star); }
 
-    .sym-cell {
-      min-width: 175px;
-    }
+    .sym-cell { min-width: 175px; }
 
     .sym-link {
       color: #fff;
@@ -473,8 +465,14 @@
       vertical-align: middle;
     }
 
+    .tier-bench {
+      background: rgba(59, 130, 246, 0.28);
+      color: #bfdbfe;
+      border: 1px solid rgba(96, 165, 250, 0.65);
+    }
+
     .tier-major {
-      background: rgba(76, 141, 255, 0.15);
+      background: rgba(76, 141, 255, 0.14);
       color: #8ab4ff;
       border: 1px solid rgba(76, 141, 255, 0.3);
     }
@@ -507,15 +505,15 @@
       font-weight: 600;
     }
 
-    .heat-cell {
+    /* Text-only metric cell (no green/red cell background) */
+    .metric-cell {
       font-weight: 700;
       font-size: 12.5px;
-      border-left: 1px solid rgba(255, 255, 255, 0.03);
-      min-width: 74px;
+      min-width: 72px;
     }
 
-    .pos-text { color: #4ade80; }
-    .neg-text { color: #f87171; }
+    .pos-text { color: var(--green); }
+    .neg-text { color: var(--red); }
     .neu-text { color: var(--text-sub); }
 
     /* Trend badge */
@@ -535,25 +533,25 @@
     }
 
     .trend-bull {
-      background: rgba(34, 197, 94, 0.16);
+      background: rgba(34, 197, 94, 0.14);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
     .trend-pullback {
-      background: rgba(245, 158, 11, 0.15);
+      background: rgba(245, 158, 11, 0.14);
       color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .trend-neutral {
-      background: rgba(148, 163, 184, 0.14);
+      background: rgba(148, 163, 184, 0.12);
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.28);
     }
 
     .trend-bear {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.14);
       color: #f87171;
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
@@ -590,7 +588,7 @@
       font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 8px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Export offscreen sheet (Anti-glitch fixed width) */
@@ -598,7 +596,7 @@
       position: fixed;
       left: -12000px;
       top: 0;
-      width: 1120px;
+      width: 1180px;
       background: #14161a;
       color: #e6e9ef;
       padding: 24px;
@@ -622,6 +620,7 @@
       border-bottom: 1px solid #2e3440;
       padding-bottom: 12px;
       margin-bottom: 16px;
+      gap: 12px;
     }
 
     .export-banner h2 {
@@ -648,7 +647,7 @@
     <!-- Top Header -->
     <div class="header">
       <div class="title-group">
-        <h1>美股大盤 & 行業相對強度 <span class="badge-ndx" id="activeBenchBadge">基準 ^NDX</span></h1>
+        <h1>美股大盤 & 行業相對強度 <span class="badge-ndx" id="activeBenchBadge">基準 QQQ</span></h1>
         <div class="meta-info">
           <span id="marketDateText">美股結算日：載入中...</span>
           <span id="updatedText">更新時間：—</span>
@@ -661,14 +660,14 @@
       </div>
     </div>
 
-    <!-- Error Notice (if data.json missing) -->
+    <!-- Error Notice -->
     <div id="errorBox" class="error-banner" style="display:none;"></div>
 
     <!-- Benchmark Card -->
     <div class="bench-card" id="benchCard">
       <div class="bench-left">
         <span class="bench-label">目前基準</span>
-        <span class="bench-name" id="benchTitle">^NDX 納斯達克 100 指數</span>
+        <span class="bench-name" id="benchTitle">QQQ 納斯達克 100 ETF</span>
         <span class="bench-price" id="benchPrice">—</span>
       </div>
       <div class="bench-stats" id="benchStats"></div>
@@ -680,7 +679,7 @@
         <div class="control-group">
           <span class="group-title">基準</span>
           <div class="seg" id="benchSeg">
-            <button class="seg-btn" data-val="^NDX">^NDX 納指100</button>
+            <button class="seg-btn" data-val="QQQ">QQQ 納指100</button>
             <button class="seg-btn" data-val="^IXIC">^IXIC 納指綜合</button>
             <button class="seg-btn" data-val="SPY">SPY 標普500</button>
           </div>
@@ -712,7 +711,7 @@
         <div class="section-title">
           Part 1 · 大盤與跨資產 ETF <span class="count-pill" id="p1Count">0</span>
         </div>
-        <div class="section-sub">點擊欄位標題可排序 · 點擊代號開啟 TradingView</div>
+        <div class="section-sub">藍框整行強調為 QQQ 基準線 · 點擊欄位標題可排序 · 點擊代號開啟 TradingView</div>
       </div>
       <div class="table-wrap">
         <table id="tablePart1">
@@ -736,7 +735,7 @@
           <div class="control-group">
             <span class="group-title">層級</span>
             <div class="seg" id="tierSeg">
-              <button class="seg-btn" data-val="all">全部 (40)</button>
+              <button class="seg-btn" data-val="all">全部</button>
               <button class="seg-btn" data-val="major">11 大板塊</button>
               <button class="seg-btn" data-val="sub">29 細分主題</button>
             </div>
@@ -766,10 +765,10 @@
     </div>
 
     <div class="legend">
-      <strong>口徑說明：</strong>
-      RS 差值 = ETF 漲跌幅 − 基準漲跌幅；RS 比率 = ((1+ETF%)/(1+基準%) − 1)×100%；綜合分 = 3D×20% + 1W×30% + 1M×30% + 3M×20%。<br />
+      <strong>週期與口徑說明：</strong>
+      4日／9日／18日／45日／90日／180日均以美股實際交易日計算。RS 差值 = ETF 漲跌幅 − 基準漲跌幅；RS 比率 = ((1+ETF%)/(1+基準%) − 1)×100%；綜合分 = 4日×10% + 9日×15% + 18日×20% + 45日×25% + 90日×15% + 180日×15%。<br />
       <strong>快捷篩選定義：</strong>
-      「主線強勢」= 1W、1M、3M 相對基準皆大於 0 且收市價站上日線 10 EMA；「早期輪動」= 3M 跑輸基準但近 3D 轉強跑贏；「弱勢避開」= 1W、1M、3M 全線跑輸基準且低於 20 EMA。
+      「主線強勢」= 9日、18日、45日相對基準皆大於 0 且收市價站上日線 10 EMA；「早期輪動」= 90日跑輸基準但近 4日與 9日轉強跑贏；「弱勢避開」= 9日、18日、45日全線跑輸基準且低於 20 EMA。
     </div>
   </div>
 
@@ -777,9 +776,21 @@
   <div id="exportStage" class="export-stage"></div>
 
   <script>
-    const STORAGE_KEY = "us_sector_rs_prefs_v1";
+    const STORAGE_KEY = "us_sector_rs_prefs_v2";
+
+    const TIMEFRAMES = [
+      { key: "4d", label: "4日", weight: 0.10 },
+      { key: "9d", label: "9日", weight: 0.15 },
+      { key: "18d", label: "18日", weight: 0.20 },
+      { key: "45d", label: "45日", weight: 0.25 },
+      { key: "90d", label: "90日", weight: 0.15 },
+      { key: "180d", label: "180日", weight: 0.15 },
+    ];
+
+    const TF_KEYS = TIMEFRAMES.map((t) => t.key);
 
     const CATEGORY_COLORS = {
+      "基準錨點": "#60a5fa",
       "大盤指數": "#60a5fa",
       "跨資產": "#fbbf24",
       "科技與AI": "#818cf8",
@@ -809,32 +820,21 @@
       bear: { label: "弱勢空頭", cls: "trend-bear" },
     };
 
-    const HEAT_SCALES = {
-      "1d": 2.8,
-      "3d": 4.5,
-      "1w": 6.5,
-      "1m": 11.0,
-      "3m": 20.0,
-      "score": 9.0,
-    };
-
     const COLUMNS = [
       { key: "rank", label: "# / ★", align: "left", sortable: false },
       { key: "symbol", label: "代號 / 行業", align: "left", sortable: true },
       { key: "price", label: "收市價", align: "right", sortable: true },
-      { key: "1d", label: "1D", align: "right", sortable: true },
-      { key: "3d", label: "3D", align: "right", sortable: true },
-      { key: "1w", label: "1W", align: "right", sortable: true },
-      { key: "1m", label: "1M", align: "right", sortable: true },
-      { key: "3m", label: "3M", align: "right", sortable: true },
+      ...TIMEFRAMES.map((t) => ({ key: t.key, label: t.label, align: "right", sortable: true })),
       { key: "ema10_dist", label: "均線趨勢 (10E / 20E)", align: "right", sortable: true },
       { key: "score", label: "綜合分", align: "right", sortable: true },
     ];
 
+    const VALID_SORT_KEYS = new Set(["default", ...COLUMNS.filter((c) => c.sortable).map((c) => c.key)]);
+
     let rawData = null;
 
     let state = {
-      benchmark: "^NDX",
+      benchmark: "QQQ",
       mode: "diff",
       view: "all",
       tier: "all",
@@ -850,10 +850,12 @@
 
     function loadPrefs() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(localStorage.getItem("us_sector_rs_prefs_v1"));
         if (saved && typeof saved === "object") {
           state = { ...state, ...saved, search: "" };
           if (!Array.isArray(state.starred)) state.starred = [];
+          if (!VALID_SORT_KEYS.has(state.p1SortKey)) state.p1SortKey = "default";
+          if (!VALID_SORT_KEYS.has(state.p2SortKey)) state.p2SortKey = "score";
         }
       } catch (e) {}
     }
@@ -864,6 +866,16 @@
         delete toSave.search;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
       } catch (e) {}
+    }
+
+    function getActiveBenchmark() {
+      const benchmarks = rawData?.benchmarks || {};
+      return (
+        benchmarks[state.benchmark] ||
+        benchmarks[rawData?.default_benchmark] ||
+        benchmarks["QQQ"] ||
+        Object.values(benchmarks)[0]
+      );
     }
 
     function calcMetricValue(etfRet, benchRet, mode) {
@@ -880,25 +892,26 @@
     }
 
     function enrichRows(items) {
-      const benchObj = rawData.benchmarks[state.benchmark] || rawData.benchmarks["^NDX"];
+      const benchObj = getActiveBenchmark();
       const bRet = benchObj ? benchObj.returns : {};
 
       return items.map((item, idx) => {
         const v = {};
-        ["1d", "3d", "1w", "1m", "3m"].forEach((tf) => {
-          v[tf] = calcMetricValue(item.returns?.[tf], bRet?.[tf], state.mode);
-        });
-
-        // 基準 RS 差值 (用於策略快捷篩選，確保即使切到絕對模式仍按相對強弱篩選)
         const rsDiff = {};
-        ["3d", "1w", "1m", "3m"].forEach((tf) => {
-          rsDiff[tf] = calcMetricValue(item.returns?.[tf], bRet?.[tf], "diff");
+        let weightedSum = 0;
+        let weightTotal = 0;
+
+        TIMEFRAMES.forEach((tf) => {
+          const val = calcMetricValue(item.returns?.[tf.key], bRet?.[tf.key], state.mode);
+          v[tf.key] = val;
+          rsDiff[tf.key] = calcMetricValue(item.returns?.[tf.key], bRet?.[tf.key], "diff");
+          if (val !== null && !Number.isNaN(val)) {
+            weightedSum += val * tf.weight;
+            weightTotal += tf.weight;
+          }
         });
 
-        let score = null;
-        if (v["3d"] !== null && v["1w"] !== null && v["1m"] !== null && v["3m"] !== null) {
-          score = v["3d"] * 0.2 + v["1w"] * 0.3 + v["1m"] * 0.3 + v["3m"] * 0.2;
-        }
+        const score = weightTotal > 0 ? weightedSum / weightTotal : null;
 
         return {
           ...item,
@@ -912,28 +925,16 @@
 
     function formatPct(val, showPlus = true) {
       if (val === null || val === undefined || Number.isNaN(val)) return "—";
-      const sign = val > 0 && showPlus ? "+" : "";
-      return `${sign}${val.toFixed(2)}%`;
+      const clean = Math.abs(val) < 0.005 ? 0 : val;
+      const sign = clean > 0 && showPlus ? "+" : "";
+      return `${sign}${clean.toFixed(2)}%`;
     }
 
-    function getHeatStyle(val, tf) {
-      if (val === null || val === undefined || Number.isNaN(val)) {
-        return "color: #6c7484;";
+    function getTextColorClass(val) {
+      if (val === null || val === undefined || Number.isNaN(val) || Math.abs(val) < 0.005) {
+        return "neu-text";
       }
-      const scale = HEAT_SCALES[tf] || 8;
-      const intensity = Math.min(Math.abs(val) / scale, 1);
-      if (Math.abs(val) < 0.05) {
-        return "background: rgba(148, 163, 184, 0.06); color: #cbd5e1;";
-      }
-      if (val > 0) {
-        const alpha = (0.08 + intensity * 0.42).toFixed(3);
-        const text = intensity > 0.55 ? "#ecfdf5" : "#86efac";
-        return `background: rgba(16, 185, 129, ${alpha}); color: ${text};`;
-      } else {
-        const alpha = (0.08 + intensity * 0.42).toFixed(3);
-        const text = intensity > 0.55 ? "#fef2f2" : "#fca5a5";
-        return `background: rgba(239, 68, 68, ${alpha}); color: ${text};`;
-      }
+      return val > 0 ? "pos-text" : "neg-text";
     }
 
     function sortRows(rows, sortKey, sortDir) {
@@ -944,7 +945,7 @@
           return a.symbol.localeCompare(b.symbol) * dir;
         }
         const getVal = (row) => {
-          if (["1d", "3d", "1w", "1m", "3m"].includes(sortKey)) return row.vals[sortKey];
+          if (TF_KEYS.includes(sortKey)) return row.vals[sortKey];
           if (sortKey === "score") return row.score;
           if (sortKey === "price") return row.price;
           if (sortKey === "ema10_dist") return row.ema10_dist;
@@ -962,6 +963,19 @@
     function filterPart2(rows) {
       const q = state.search.trim().toLowerCase();
       return rows.filter((r) => {
+        const isQQQ = r.symbol === "QQQ";
+
+        // 切換層級或行業分類時，保留 QQQ 作為強弱基準參照線
+        if (isQQQ) {
+          if (q && !r.symbol.toLowerCase().includes(q) && !r.name.toLowerCase().includes(q)) {
+            return false;
+          }
+          if (state.strategy === "starred" && !state.starred.includes("QQQ")) {
+            return false;
+          }
+          return true;
+        }
+
         if (state.tier !== "all" && r.tier !== state.tier) return false;
         if (state.category !== "全部" && r.category !== state.category) return false;
         if (q && !r.symbol.toLowerCase().includes(q) && !r.name.toLowerCase().includes(q) && !r.category.toLowerCase().includes(q)) {
@@ -970,15 +984,15 @@
         if (state.strategy === "starred" && !state.starred.includes(r.symbol)) return false;
         if (state.strategy === "mainline") {
           const d = r.rsDiff;
-          if (!(d["1w"] > 0 && d["1m"] > 0 && d["3m"] > 0 && r.above_ema10)) return false;
+          if (!(d["9d"] > 0 && d["18d"] > 0 && d["45d"] > 0 && r.above_ema10)) return false;
         }
         if (state.strategy === "rotation") {
           const d = r.rsDiff;
-          if (!(d["3m"] < 0 && d["3d"] > 0)) return false;
+          if (!(d["90d"] < 0 && d["4d"] > 0 && d["9d"] > 0)) return false;
         }
         if (state.strategy === "weak") {
           const d = r.rsDiff;
-          if (!(d["1w"] < 0 && d["1m"] < 0 && d["3m"] < 0 && !r.above_ema20)) return false;
+          if (!(d["9d"] < 0 && d["18d"] < 0 && d["45d"] < 0 && !r.above_ema20)) return false;
         }
         return true;
       });
@@ -1006,12 +1020,15 @@
       }
 
       return rows.map((r, i) => {
+        const isQQQ = r.symbol === "QQQ";
         const isStarred = state.starred.includes(r.symbol);
         const catColor = CATEGORY_COLORS[r.category] || "#94a3b8";
         const trendInfo = TREND_META[r.trend] || TREND_META.neutral;
 
         let tierHtml = "";
-        if (r.tier === "major") {
+        if (isQQQ) {
+          tierHtml = `<span class="tier-tag tier-bench">基準</span>`;
+        } else if (r.tier === "major") {
           tierHtml = `<span class="tier-tag tier-major">大板塊</span>`;
         } else if (r.tier === "sub") {
           tierHtml = `<span class="tier-tag tier-sub">細分</span>`;
@@ -1028,10 +1045,13 @@
         const ema10Text = r.ema10_dist !== null ? `10E ${r.ema10_dist >= 0 ? "+" : ""}${r.ema10_dist.toFixed(1)}%` : "10E —";
         const ema20Text = r.ema20_dist !== null ? `20E ${r.ema20_dist >= 0 ? "+" : ""}${r.ema20_dist.toFixed(1)}%` : "20E —";
 
-        const scoreClass = r.score === null ? "neu-text" : (r.score >= 0 ? "pos-text" : "neg-text");
+        const tfCells = TIMEFRAMES.map((tf) => {
+          const val = r.vals[tf.key];
+          return `<td class="metric-cell ${getTextColorClass(val)}">${formatPct(val)}</td>`;
+        }).join("");
 
         return `
-          <tr>
+          <tr class="${isQQQ ? "qqq-row" : ""}">
             <td class="rank-cell">${starHtml}${i + 1}</td>
             <td class="left sym-cell">
               <div>${symHtml}${tierHtml}</div>
@@ -1042,38 +1062,33 @@
               </div>
             </td>
             <td class="price-cell">${r.price !== null ? "$" + r.price.toFixed(2) : "—"}</td>
-            <td class="heat-cell" style="${getHeatStyle(r.vals["1d"], "1d")}">${formatPct(r.vals["1d"])}</td>
-            <td class="heat-cell" style="${getHeatStyle(r.vals["3d"], "3d")}">${formatPct(r.vals["3d"])}</td>
-            <td class="heat-cell" style="${getHeatStyle(r.vals["1w"], "1w")}">${formatPct(r.vals["1w"])}</td>
-            <td class="heat-cell" style="${getHeatStyle(r.vals["1m"], "1m")}">${formatPct(r.vals["1m"])}</td>
-            <td class="heat-cell" style="${getHeatStyle(r.vals["3m"], "3m")}">${formatPct(r.vals["3m"])}</td>
+            ${tfCells}
             <td>
               <div class="trend-wrap">
                 <span class="trend-badge ${trendInfo.cls}">${trendInfo.label}</span>
                 <span class="ema-detail">${ema10Text} ｜ ${ema20Text}</span>
               </div>
             </td>
-            <td class="score-cell ${scoreClass}">${formatPct(r.score)}</td>
+            <td class="score-cell ${getTextColorClass(r.score)}">${formatPct(r.score)}</td>
           </tr>
         `;
       }).join("");
     }
 
     function renderBenchmarkCard() {
-      const b = rawData.benchmarks[state.benchmark] || rawData.benchmarks["^NDX"];
+      const b = getActiveBenchmark();
       if (!b) return;
       document.getElementById("activeBenchBadge").textContent = `基準 ${b.symbol}`;
       document.getElementById("benchTitle").textContent = `${b.symbol} ${b.name}`;
       document.getElementById("benchPrice").textContent = b.price !== null ? `收市 ${b.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "";
 
       const statsEl = document.getElementById("benchStats");
-      statsEl.innerHTML = ["1d", "3d", "1w", "1m", "3m"].map((tf) => {
-        const val = b.returns?.[tf];
-        const cls = val === null ? "neu-text" : (val >= 0 ? "pos-text" : "neg-text");
+      statsEl.innerHTML = TIMEFRAMES.map((tf) => {
+        const val = b.returns?.[tf.key];
         return `
           <div class="bench-pill">
-            <span>${tf.toUpperCase()}</span>
-            <strong class="${cls}">${formatPct(val)}</strong>
+            <span>${tf.label}</span>
+            <strong class="${getTextColorClass(val)}">${formatPct(val)}</strong>
           </div>
         `;
       }).join("");
@@ -1100,6 +1115,21 @@
       });
     }
 
+    function ensureQQQInPart2(part2List) {
+      if (part2List.some((x) => x.symbol === "QQQ")) return part2List;
+      const qqqBench = rawData?.benchmarks?.["QQQ"];
+      if (!qqqBench) return part2List;
+      return [
+        {
+          ...qqqBench,
+          name: "納斯達克 100 (基準參照)",
+          category: "基準錨點",
+          tier: "bench",
+        },
+        ...part2List,
+      ];
+    }
+
     function render() {
       if (!rawData) return;
 
@@ -1121,11 +1151,15 @@
       t1.querySelector("thead").innerHTML = buildTableHeader("p1", state.p1SortKey, state.p1SortDir, false);
       t1.querySelector("tbody").innerHTML = buildTableBody(p1Rows, false);
 
-      // Part 2
-      const p2Enriched = enrichRows(rawData.part2 || []);
+      // Part 2 (確保一定包含 QQQ)
+      const p2Source = ensureQQQInPart2(rawData.part2 || []);
+      const p2Enriched = enrichRows(p2Source);
       const p2Filtered = filterPart2(p2Enriched);
       const p2Rows = sortRows(p2Filtered, state.p2SortKey, state.p2SortDir);
-      document.getElementById("p2Count").textContent = `${p2Rows.length} / ${(rawData.part2 || []).length} 隻`;
+      const sectorTotal = p2Source.filter((x) => x.symbol !== "QQQ").length;
+      const shownSectors = p2Rows.filter((x) => x.symbol !== "QQQ").length;
+      document.getElementById("p2Count").textContent = `${shownSectors} / ${sectorTotal} 行業 + QQQ`;
+
       const t2 = document.getElementById("tablePart2");
       t2.querySelector("thead").innerHTML = buildTableHeader("p2", state.p2SortKey, state.p2SortDir, false);
       t2.querySelector("tbody").innerHTML = buildTableBody(p2Rows, false);
@@ -1172,14 +1206,14 @@
       buttons.forEach((b) => (b.disabled = true));
 
       try {
-        const bench = rawData.benchmarks[state.benchmark] || rawData.benchmarks["^NDX"];
+        const bench = getActiveBenchmark();
         const modeLabel = state.mode === "diff" ? "RS 差值 (ETF − 基準)" : state.mode === "ratio" ? "RS 比率" : "絕對漲跌幅";
 
-        const benchPillsHtml = ["1d", "3d", "1w", "1m", "3m"].map((tf) => {
-          const val = bench.returns?.[tf];
-          const color = val === null ? "#9aa3b2" : (val >= 0 ? "#4ade80" : "#f87171");
-          return `<span style="background:#232730;border:1px solid #2e3440;border-radius:6px;padding:4px 9px;font-size:12px;margin-left:6px;">
-            <span style="color:#8e96a4;margin-right:5px;">${tf.toUpperCase()}</span>
+        const benchPillsHtml = TIMEFRAMES.map((tf) => {
+          const val = bench.returns?.[tf.key];
+          const color = (val === null || val === undefined || Math.abs(val) < 0.005) ? "#9aa3b2" : (val > 0 ? "#4ade80" : "#f87171");
+          return `<span style="background:#232730;border:1px solid #2e3440;border-radius:6px;padding:4px 8px;font-size:12px;margin-left:6px;">
+            <span style="color:#8e96a4;margin-right:4px;">${tf.label}</span>
             <strong style="color:${color};">${formatPct(val)}</strong>
           </span>`;
         }).join("");
@@ -1202,7 +1236,9 @@
         }
 
         if (scope === "full" || scope === "part2") {
-          const p2Rows = sortRows(filterPart2(enrichRows(rawData.part2 || [])), state.p2SortKey, state.p2SortDir);
+          const p2Source = ensureQQQInPart2(rawData.part2 || []);
+          const p2Rows = sortRows(filterPart2(enrichRows(p2Source)), state.p2SortKey, state.p2SortDir);
+          const shownSectors = p2Rows.filter((x) => x.symbol !== "QQQ").length;
           const filterNote = [
             state.tier === "major" ? "11大板塊" : state.tier === "sub" ? "29細分主題" : "全部層級",
             state.category !== "全部" ? state.category : "",
@@ -1212,7 +1248,7 @@
           sectionsHtml += `
             <div class="section-card">
               <div class="section-header">
-                <div class="section-title">Part 2 · 行業與細分主題 ETF <span class="count-pill">${p2Rows.length} 隻</span></div>
+                <div class="section-title">Part 2 · 行業與細分主題 ETF <span class="count-pill">${shownSectors} 行業 + QQQ</span></div>
                 <div class="section-sub">${filterNote}</div>
               </div>
               <table>
@@ -1230,7 +1266,7 @@
               <h2>美股大盤 & 行業相對強度表（基準：${bench.symbol} ${bench.name}）</h2>
               <div class="sub">美股結算日：${rawData.market_date} ｜ 口徑：${modeLabel} ｜ 更新：${rawData.updated_hkt}</div>
             </div>
-            <div style="display:flex;align-items:center;">${benchPillsHtml}</div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;">${benchPillsHtml}</div>
           </div>
           ${sectionsHtml}
         `;
@@ -1243,7 +1279,7 @@
         });
 
         const link = document.createElement("a");
-        const cleanBench = bench.short || "NDX";
+        const cleanBench = bench.short || "QQQ";
         link.download = `US_RS_${cleanBench}_${rawData.market_date}_${scope}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
@@ -1325,14 +1361,32 @@
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         rawData = await res.json();
-        document.getElementById("errorBox").style.display = "none";
+
+        if (!rawData.benchmarks || !rawData.benchmarks[state.benchmark]) {
+          state.benchmark = rawData.default_benchmark || "QQQ";
+          savePrefs();
+        }
+
+        // 檢查 data.json 是否已更新至新版 4d-180d 數據
+        const sampleBench = getActiveBenchmark();
+        if (sampleBench && sampleBench.returns && sampleBench.returns["4d"] === undefined) {
+          const box = document.getElementById("errorBox");
+          box.style.display = "block";
+          box.innerHTML = `
+            <strong>偵測到舊版 <code>data.json</code>（尚無 4日～180日數據）。</strong><br />
+            請到 GitHub 儲存庫的 <strong>Actions → Update Sector RS Data → Run workflow</strong> 重新執行一次抓數（約 30 秒），完成後重新整理頁面即可顯示最新 6 個週期。
+          `;
+        } else {
+          document.getElementById("errorBox").style.display = "none";
+        }
+
         render();
       } catch (err) {
         const box = document.getElementById("errorBox");
         box.style.display = "block";
         box.innerHTML = `
           <strong>尚未讀取到 <code>data.json</code> 數據檔。</strong><br />
-          若這是首次部署，請先前往 GitHub 儲存庫的 <strong>Actions → Update Sector RS Data → Run workflow</strong> 手動執行一次抓數（約需 30 秒），完成後重新整理本頁即可。
+          請先前往 GitHub 儲存庫的 <strong>Actions → Update Sector RS Data → Run workflow</strong> 手動執行一次抓數（約需 30 秒），完成後重新整理本頁即可。
         `;
       }
     }
