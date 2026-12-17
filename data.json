@@ -1,6 +1,6 @@
 {
   "market_date": "2026-12-17",
-  "updated_hkt": "2026-12-18 05:20 HKT",
+  "updated_hkt": "2026-12-18 06:14 HKT",
   "default_benchmark": "QQQ",
   "periods": [
     "4d",
@@ -55,18 +55,18 @@
       "symbol": "SPY",
       "name": "標普 500 ETF",
       "short": "SPY",
-      "price": 719.05,
+      "price": 719.14,
       "returns": {
-        "4d": 1.95,
-        "9d": -1.24,
-        "18d": 4.24,
-        "45d": -6.57,
-        "90d": -6.45,
-        "180d": 10.29
+        "4d": 1.96,
+        "9d": -1.23,
+        "18d": 4.25,
+        "45d": -6.56,
+        "90d": -6.44,
+        "180d": 10.31
       },
-      "ema10_dist": 1.23,
-      "ema20_dist": 0.04,
-      "sma50_dist": -3.21,
+      "ema10_dist": 1.24,
+      "ema20_dist": 0.05,
+      "sma50_dist": -3.2,
       "above_ema10": true,
       "above_ema20": true,
       "trend": "pullback"
@@ -99,18 +99,18 @@
       "name": "標普 500",
       "category": "大盤指數",
       "tier": "part1",
-      "price": 719.05,
+      "price": 719.14,
       "returns": {
-        "4d": 1.95,
-        "9d": -1.24,
-        "18d": 4.24,
-        "45d": -6.57,
-        "90d": -6.45,
-        "180d": 10.29
+        "4d": 1.96,
+        "9d": -1.23,
+        "18d": 4.25,
+        "45d": -6.56,
+        "90d": -6.44,
+        "180d": 10.31
       },
-      "ema10_dist": 1.23,
-      "ema20_dist": 0.04,
-      "sma50_dist": -3.21,
+      "ema10_dist": 1.24,
+      "ema20_dist": 0.05,
+      "sma50_dist": -3.2,
       "above_ema10": true,
       "above_ema20": true,
       "trend": "pullback"
@@ -141,18 +141,18 @@
       "name": "羅素 2000 小型股",
       "category": "大盤指數",
       "tier": "part1",
-      "price": 264.86,
+      "price": 264.92,
       "returns": {
-        "4d": 1.02,
-        "9d": -3.58,
-        "18d": 3.63,
-        "45d": -2.0,
-        "90d": -11.42,
-        "180d": 7.09
+        "4d": 1.04,
+        "9d": -3.56,
+        "18d": 3.66,
+        "45d": -1.98,
+        "90d": -11.4,
+        "180d": 7.12
       },
-      "ema10_dist": 0.29,
-      "ema20_dist": -0.79,
-      "sma50_dist": -2.72,
+      "ema10_dist": 0.31,
+      "ema20_dist": -0.77,
+      "sma50_dist": -2.7,
       "above_ema10": true,
       "above_ema20": false,
       "trend": "bear"
@@ -869,6 +869,27 @@
       "ema10_dist": -2.39,
       "ema20_dist": -5.59,
       "sma50_dist": -13.33,
+      "above_ema10": false,
+      "above_ema20": false,
+      "trend": "bear"
+    },
+    {
+      "symbol": "OIH",
+      "name": "石油服務與設備",
+      "category": "能源與電力",
+      "tier": "sub",
+      "price": 337.7,
+      "returns": {
+        "4d": 1.99,
+        "9d": -6.36,
+        "18d": 2.42,
+        "45d": -11.68,
+        "90d": -18.69,
+        "180d": -14.76
+      },
+      "ema10_dist": -0.34,
+      "ema20_dist": -2.65,
+      "sma50_dist": -7.99,
       "above_ema10": false,
       "above_ema20": false,
       "trend": "bear"
